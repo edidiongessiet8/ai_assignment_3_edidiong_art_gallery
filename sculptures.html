@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edidiong Art Gallery</title>
+
+    <link rel="stylesheet" href="./css/output.css">
+
+    <!-- Google Font: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    * { font-family: 'Montserrat', sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(250,204,21,0.15); }
+    .hero-badge { background: #facc15; color: #0a0a0a; font-weight: 700; padding: 0.25rem 1.2rem; letter-spacing: 0.02em; }
+    .footer-max { max-height: 30vh; overflow-y: auto; }
+    .sticky-header { backdrop-filter: blur(4px); background: rgba(23,23,23,0.92); }
+    input:focus, select:focus, textarea:focus {
+      border-color: #facc15 !important;
+      outline: 2px solid #facc15 !important;
+      outline-offset: 0px;
+      box-shadow: 0 0 0 2px #facc15 !important;
+    }
+
+    /* page-specific background tint */
+    .page-section { scroll-margin-top: 80px; }
+  </style>
+
+</head>
+
+
+<body class="bg-neutral-900 text-white antialiased flex flex-col min-h-screen font-sans">
+
+<!-- ============================================================ -->
+<!-- STICKY HEADER (shared)                                        -->
+<!-- checkbox-hack mobile menu, zero JS, pure CSS                  -->
+<!-- ============================================================ -->
+<header class="sticky top-0 z-50 bg-neutral-900/90 border-b border-yellow-400 py-3 px-4 md:px-6 relative backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <!-- brand -->
+    <div class="text-xl md:text-2xl font-bold text-yellow-400 tracking-wider uppercase">Edidiong Art Gallery</div>
+
+    <!-- hidden checkbox (mobile menu trigger) -->
+    <input type="checkbox" id="mobile-menu-trigger" class="peer hidden" />
+
+    <!-- hamburger label (visible on mobile only) -->
+    <label for="mobile-menu-trigger" class="md:hidden text-white cursor-pointer block p-2 hover:text-yellow-400 transition">
+      <svg class="h-7 w-7 fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" />
+      </svg>
+    </label>
+
+    <!-- desktop navigation (hidden on mobile) -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium text-sm lg:text-base">
+      <a href="./index.html" class="hover:text-yellow-400 transition duration-300">Home</a>
+      <a href="./artsoftheweek.html" class="hover:text-yellow-400 transition duration-300">Arts of Week</a>
+      <a href="./sculptures.html" class="hover:text-yellow-400 transition duration-300 text-yellow-400 border-b-2 border-yellow-400 pb-1">Sculptures</a>
+      <a href="./potraits.html" class="hover:text-yellow-400 transition duration-300">Portraits</a>
+      <a href="./contact.html" class="hover:text-yellow-400 transition duration-300">Contact</a>
+    </nav>
+
+    <!-- mobile drawer (peer-checked) absolute dropdown -->
+    <nav class="absolute top-full left-0 right-0 bg-neutral-950 border-b border-yellow-400 flex-col p-5 space-y-3 hidden peer-checked:flex md:hidden text-white text-base">
+      <a href="./index.html" class="block py-2 hover:text-yellow-400 transition">Home</a>
+      <a href="./artsoftheweek.html" class="block py-2 hover:text-yellow-400 transition">Arts of the Week</a>
+      <a href="./sculptures.html" class="block py-2 text-yellow-400 font-semibold border-b border-yellow-400/30">Sculptures</a>
+      <a href="./potraits.html" class="block py-2 hover:text-yellow-400 transition">Portraits</a>
+      <a href="./contact.html" class="block py-2 hover:text-yellow-400 transition">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- PAGE 3: SCULPTURES                                            -->
+<!-- ============================================================ -->
+<main class="flex-grow">
+  <section class="pt-6">
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- HERO: dark, atmospheric with striking typography -->
+      <div class="relative bg-neutral-900/80 border-2 border-yellow-400/30 rounded-3xl p-8 md:p-12 text-center mb-12 hero-sculpture-bg overflow-hidden">
+        <!-- subtle decorative elements -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+          <div class="absolute top-10 left-10 w-32 h-32 border border-yellow-400 rounded-full"></div>
+          <div class="absolute bottom-10 right-10 w-40 h-40 border border-yellow-400 rounded-full"></div>
+        </div>
+        <div class="relative z-10">
+          <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-wider leading-tight">
+            <span class="text-yellow-400">Heavy</span> Sculptures
+          </h2>
+          <p class="text-gray-300 text-base md:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
+            Iron, wood, and spirit — physical art wey go stand strong for your space. 
+            <span class="text-yellow-400 font-semibold">No be just decoration, na legacy.</span>
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 mt-6">
+            <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">🔩 Welded Iron</span>
+            <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">🌳 Reclaimed Wood</span>
+            <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">🥉 Bronze & Copper</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN: 3D & Physical Asset Grid (responsive columns) -->
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 border-l-4 border-yellow-400 pl-4">
+        <span class="text-yellow-400">Tactile</span> masterpieces
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-16">
+
+
+        <!-- sculpture 1: Iron Giant -->
+        <div class="bg-neutral-800/50 rounded-2xl border-2 border-yellow-400/30 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/irongiant.jfif" alt="iron head" class="object-cover w-full h-56">
+
+            <!-- mini badge -->
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Heavy</span>
+          </div>
+          <div class="p-5 space-y-3 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Iron Giant”</h4>
+            <!-- Material Matrix -->
+            <div class="space-y-1.5 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Material:</span> Welded iron scrap, reclaimed steel</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Weight:</span> 45kg</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 120 x 80 x 60 cm</p>
+            </div>
+            <!-- Price label: prominent yellow typography -->
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-xl">₦2.4M</span>
+              <span class="text-gray-500 text-xs">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- sculpture 2: Mother Tree -->
+        <div class="bg-neutral-800/50 rounded-2xl border-2 border-yellow-400/30 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/treeart.jfif" alt="tree art" class="object-cover w-full h-56">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Organic</span>
+          </div>
+          <div class="p-5 space-y-3 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Mother Tree”</h4>
+            <div class="space-y-1.5 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Material:</span> Reclaimed iroko wood, bronze inlay</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Weight:</span> 32kg</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 90 x 90 x 30 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-xl">₦1.9M</span>
+              <span class="text-gray-500 text-xs">2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- sculpture 3: Thunderbird -->
+        <div class="bg-neutral-800/50 rounded-2xl border-2 border-yellow-400/30 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/birdart.jfif" alt=" thunder bird art" class="object-cover w-full h-56">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Dynamic</span>
+          </div>
+
+           <div class="p-5 space-y-3 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Thunder bird”</h4>
+            <div class="space-y-1.5 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Material:</span>  wood, bronze inlay</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Weight:</span> 32kg</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 90 x 90 x 30 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-xl">₦2.7M</span>
+              <span class="text-gray-500 text-xs">2024</span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- extra: curatorial note on materiality -->
+      <div class="max-w-4xl mx-auto border-t border-yellow-400/20 pt-10 pb-16">
+        <div class="bg-yellow-400/5 border-l-4 border-yellow-400 p-6 rounded-r-2xl">
+          <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <span class="text-yellow-400 font-bold">📐 Material philosophy:</span> 
+            Every sculpture wey dey here carry story — from the iron wey dem weld for Lagos scrap yards to the iroko wood wey don stand for centuries. 
+            <span class="text-yellow-300 font-medium">Na heavy art for heavy minds.</span> 
+            If you wan add weight to your collection, these pieces no go disappoint.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <span class="bg-neutral-800 px-3 py-1 rounded-full text-xs text-gray-400 border border-yellow-400/10">🔨 Welded & forged</span>
+            <span class="bg-neutral-800 px-3 py-1 rounded-full text-xs text-gray-400 border border-yellow-400/10">🌿 Sustainable materials</span>
+            <span class="bg-neutral-800 px-3 py-1 rounded-full text-xs text-gray-400 border border-yellow-400/10">🏛️ Indoor & outdoor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER (compact, max 30vh)                                    -->
+<!-- ============================================================ -->
+<footer class="footer-max border-t border-yellow-400/40 bg-neutral-950/90 text-gray-400 text-sm py-5 px-4 mt-auto">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+    <p class="text-yellow-400 font-semibold">© 2026 Edidiong Art Gallery · Lagos, Nigeria</p>
+    <div class="flex gap-5 text-xs uppercase tracking-wider">
+      <span class="hover:text-yellow-400 cursor-pointer">Privacy</span>
+      <span class="hover:text-yellow-400 cursor-pointer">Terms</span>
+      <span class="hover:text-yellow-400 cursor-pointer">Instagram</span>
+    </div>
+    <p class="text-center text-[0.65rem] text-gray-500">“Na art we dey breathe — no be just decoration”</p>
+  </div>
+</footer>
+
+</body>
+</html>

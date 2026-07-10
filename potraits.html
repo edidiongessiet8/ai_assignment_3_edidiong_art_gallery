@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edidiong Art Gallery</title>
+
+    <link rel="stylesheet" href="./css/output.css">
+
+    <!-- Google Font: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    * { font-family: 'Montserrat', sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(250,204,21,0.15); }
+    .hero-badge { background: #facc15; color: #0a0a0a; font-weight: 700; padding: 0.25rem 1.2rem; letter-spacing: 0.02em; }
+    .footer-max { max-height: 30vh; overflow-y: auto; }
+    .sticky-header { backdrop-filter: blur(4px); background: rgba(23,23,23,0.92); }
+    input:focus, select:focus, textarea:focus {
+      border-color: #facc15 !important;
+      outline: 2px solid #facc15 !important;
+      outline-offset: 0px;
+      box-shadow: 0 0 0 2px #facc15 !important;
+    }
+
+    /* page-specific background tint */
+    .page-section { scroll-margin-top: 80px; }
+  </style>
+
+</head>
+
+
+<body class="bg-neutral-900 text-white antialiased flex flex-col min-h-screen font-sans">
+
+<!-- ============================================================ -->
+<!-- STICKY HEADER (shared)                                        -->
+<!-- checkbox-hack mobile menu, zero JS, pure CSS                  -->
+<!-- ============================================================ -->
+<header class="sticky top-0 z-50 bg-neutral-900/90 border-b border-yellow-400 py-3 px-4 md:px-6 relative backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <!-- brand -->
+    <div class="text-xl md:text-2xl font-bold text-yellow-400 tracking-wider uppercase">Edidiong Art Gallery</div>
+
+    <!-- hidden checkbox (mobile menu trigger) -->
+    <input type="checkbox" id="mobile-menu-trigger" class="peer hidden" />
+
+    <!-- hamburger label (visible on mobile only) -->
+    <label for="mobile-menu-trigger" class="md:hidden text-white cursor-pointer block p-2 hover:text-yellow-400 transition">
+      <svg class="h-7 w-7 fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" />
+      </svg>
+    </label>
+
+    <!-- desktop navigation (hidden on mobile) -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium text-sm lg:text-base">
+      <a href="./index.html" class="hover:text-yellow-400 transition duration-300">Home</a>
+      <a href="./artsoftheweek.html" class="hover:text-yellow-400 transition duration-300">Arts of Week</a>
+      <a href="./sculptures.html" class="hover:text-yellow-400 transition duration-300">Sculptures</a>
+      <a href="./potraits.html" class="hover:text-yellow-400 transition duration-300 text-yellow-400 border-b-2 border-yellow-400 pb-1">Portraits</a>
+      <a href="./contact.html" class="hover:text-yellow-400 transition duration-300">Contact</a>
+    </nav>
+
+    <!-- mobile drawer (peer-checked) absolute dropdown -->
+    <nav class="absolute top-full left-0 right-0 bg-neutral-950 border-b border-yellow-400 flex-col p-5 space-y-3 hidden peer-checked:flex md:hidden text-white text-base">
+      <a href="./index.html" class="block py-2 hover:text-yellow-400 transition">Home</a>
+      <a href="./artsoftheweek.html" class="block py-2 hover:text-yellow-400 transition">Arts of the Week</a>
+      <a href="./sculptures.html" class="block py-2 hover:text-yellow-400 transition">Sculptures</a>
+      <a href="./potraits.html" class="block py-2 text-yellow-400 font-semibold border-b border-yellow-400/30">Portraits</a>
+      <a href="./contact.html" class="block py-2 hover:text-yellow-400 transition">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- PAGE 4: PORTRAITS                                             -->
+<!-- ============================================================ -->
+<main class="flex-grow">
+  <section class="pt-6">
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- HERO: emotive human identity introduction -->
+      <div class="relative bg-neutral-900/60 border-l-4 border-yellow-400 p-6 md:p-10 rounded-2xl mb-12 hero-portrait-bg overflow-hidden">
+        <!-- subtle pattern overlay -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+          <div class="absolute top-0 right-0 w-64 h-64 border border-yellow-400/30 rounded-full"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 border border-yellow-400/30 rounded-full"></div>
+        </div>
+        <div class="relative z-10">
+          <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight">
+            <span class="text-yellow-400">Faces</span> of Lagos
+          </h2>
+          <p class="text-gray-300 text-base md:text-lg max-w-2xl mt-3 leading-relaxed">
+            Every portrait carry soul — from the market woman to the ojuju calabar. 
+            <span class="text-yellow-400 font-semibold">Na human spirit we dey capture for canvas.</span>
+          </p>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">🎨 Oil on canvas</span>
+            <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">🖌️ Acrylic & mixed media</span>
+            <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">✨ Gold leaf accents</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN: Expression & Realism Grid (flex-wrap multi-column) -->
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 border-l-4 border-yellow-400 pl-4">
+        <span class="text-yellow-400">Human</span> dimensions
+      </h3>
+      <div class="flex flex-wrap gap-6 pb-16 justify-center">
+
+
+        <!-- portrait 1: Mama Buka -->
+        <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] bg-neutral-800/60 rounded-2xl border-2 border-yellow-400/20 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/foodart.jfif" alt="food art" class="w-full h-56">
+
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Oil</span>
+          </div>
+          <div class="p-5 space-y-2 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Mama Buka”</h4>
+            <!-- Artist Profile Box -->
+            <div class="bg-neutral-700/30 rounded-lg p-3 border border-yellow-400/10">
+              <p class="text-sm text-gray-300">
+                <span class="text-yellow-300 font-medium">Artist:</span> 
+                <span class="text-white font-semibold">Kemi Olúwaséyi</span>
+                <span class="text-gray-400 text-xs block mt-0.5">Lagos collective · 2025</span>
+              </p>
+            </div>
+            <!-- Canvas Medium Specifications -->
+            <div class="space-y-1 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Medium:</span> Oil on canvas</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 80 x 100 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-lg">₦950K</span>
+              <span class="text-gray-500 text-xs">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- portrait 2: Fela's Ghost -->
+        <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] bg-neutral-800/60 rounded-2xl border-2 border-yellow-400/20 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/felaart.jfif" alt="fela art" class="w-full h-56">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Mixed</span>
+          </div>
+          <div class="p-5 space-y-2 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Fela’s Ghost”</h4>
+            <!-- Artist Profile Box -->
+            <div class="bg-neutral-700/30 rounded-lg p-3 border border-yellow-400/10">
+              <p class="text-sm text-gray-300">
+                <span class="text-yellow-300 font-medium">Artist:</span> 
+                <span class="text-white font-semibold">Chidi Nwosu</span>
+                <span class="text-gray-400 text-xs block mt-0.5">Abuja-based · 2024</span>
+              </p>
+            </div>
+            <!-- Canvas Medium Specifications -->
+            <div class="space-y-1 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Medium:</span> Acrylic & mixed media</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 90 x 90 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-lg">₦1.4M</span>
+              <span class="text-gray-500 text-xs">2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- portrait 3: Oya -->
+        <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] bg-neutral-800/60 rounded-2xl border-2 border-yellow-400/20 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/oya.jfif" alt="rush hour in lagos">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Gold</span>
+          </div>
+          <div class="p-5 space-y-2 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Oya”</h4>
+            <!-- Artist Profile Box -->
+            <div class="bg-neutral-700/30 rounded-lg p-3 border border-yellow-400/10">
+              <p class="text-sm text-gray-300">
+                <span class="text-yellow-300 font-medium">Artist:</span> 
+                <span class="text-white font-semibold">Adeola Shóbóyé</span>
+                <span class="text-gray-400 text-xs block mt-0.5">Lagos mainland · 2025</span>
+              </p>
+            </div>
+            <!-- Canvas Medium Specifications -->
+            <div class="space-y-1 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Medium:</span> Oil & gold leaf</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 70 x 100 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-lg">₦1.8M</span>
+              <span class="text-gray-500 text-xs">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- portrait 4: Aba Woman (extra for richness) -->
+        <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] bg-neutral-800/60 rounded-2xl border-2 border-yellow-400/20 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/abamarket.jfif" alt="aba market woman" class="w-full h-56">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Acrylic</span>
+          </div>
+          <div class="p-5 space-y-2 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Aba Market”</h4>
+            <div class="bg-neutral-700/30 rounded-lg p-3 border border-yellow-400/10">
+              <p class="text-sm text-gray-300">
+                <span class="text-yellow-300 font-medium">Artist:</span> 
+                <span class="text-white font-semibold">Ngozi Eze</span>
+                <span class="text-gray-400 text-xs block mt-0.5">Enugu collective · 2024</span>
+              </p>
+            </div>
+            <div class="space-y-1 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Medium:</span> Acrylic on canvas</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 85 x 110 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-lg">₦760K</span>
+              <span class="text-gray-500 text-xs">2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- portrait 5: Eyo Mask -->
+        <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] bg-neutral-800/60 rounded-2xl border-2 border-yellow-400/20 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/lagosspirit.jfif" alt="lagos road">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Mixed</span>
+          </div>
+          <div class="p-5 space-y-2 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Eyo Spirit”</h4>
+            <div class="bg-neutral-700/30 rounded-lg p-3 border border-yellow-400/10">
+              <p class="text-sm text-gray-300">
+                <span class="text-yellow-300 font-medium">Artist:</span> 
+                <span class="text-white font-semibold">Tunde Balogun</span>
+                <span class="text-gray-400 text-xs block mt-0.5">Lagos Island · 2025</span>
+              </p>
+            </div>
+            <div class="space-y-1 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Medium:</span> Mixed media, textile</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 60 x 90 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-lg">₦1.1M</span>
+              <span class="text-gray-500 text-xs">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- portrait 6: Lagos Girl -->
+        <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] bg-neutral-800/60 rounded-2xl border-2 border-yellow-400/20 overflow-hidden card-hover flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-yellow-400/10 to-neutral-700 flex items-center justify-center text-8xl relative">
+              <img src="./images/lagosgirl.jfif" alt="a lagos girl" class="w-full h-56">
+            <span class="absolute top-3 right-3 bg-yellow-400/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full border border-yellow-400/30">Oil</span>
+          </div>
+          <div class="p-5 space-y-2 flex-1 flex flex-col">
+            <h4 class="text-xl font-bold text-yellow-400">“Lagos Girl”</h4>
+            <div class="bg-neutral-700/30 rounded-lg p-3 border border-yellow-400/10">
+              <p class="text-sm text-gray-300">
+                <span class="text-yellow-300 font-medium">Artist:</span> 
+                <span class="text-white font-semibold">Zainab Abdul</span>
+                <span class="text-gray-400 text-xs block mt-0.5">Ikeja collective · 2024</span>
+              </p>
+            </div>
+            <div class="space-y-1 text-sm">
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Medium:</span> Oil on canvas</p>
+              <p class="text-gray-300"><span class="text-yellow-300 font-medium">Dimensions:</span> 75 x 95 cm</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-yellow-400/20 flex justify-between items-center">
+              <span class="text-yellow-400 font-bold text-lg">₦830K</span>
+              <span class="text-gray-500 text-xs">2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- extra: curatorial note on portraiture -->
+      <div class="max-w-4xl mx-auto border-t border-yellow-400/20 pt-10 pb-16">
+        <div class="bg-yellow-400/5 border-l-4 border-yellow-400 p-6 rounded-r-2xl">
+          <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <span class="text-yellow-400 font-bold">👁️ The face as canvas:</span> 
+            For Edidiong, portrait no be just picture — na conversation. Every brushstroke dey tell story of resilience, joy, and the everyday hustle. 
+            <span class="text-yellow-300 font-medium">Our artists capture the spirit of Lagos, one face at a time.</span>
+            Whether na oil, acrylic, or gold leaf, each piece dey carry weight.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <span class="bg-neutral-800 px-3 py-1 rounded-full text-xs text-gray-400 border border-yellow-400/10">🎨 Oil on canvas</span>
+            <span class="bg-neutral-800 px-3 py-1 rounded-full text-xs text-gray-400 border border-yellow-400/10">🖌️ Acrylic & mixed media</span>
+            <span class="bg-neutral-800 px-3 py-1 rounded-full text-xs text-gray-400 border border-yellow-400/10">✨ Gold leaf accents</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER (compact, max 30vh)                                    -->
+<!-- ============================================================ -->
+<footer class="footer-max border-t border-yellow-400/40 bg-neutral-950/90 text-gray-400 text-sm py-5 px-4 mt-auto">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+    <p class="text-yellow-400 font-semibold">© 2026 Edidiong Art Gallery · Lagos, Nigeria</p>
+    <div class="flex gap-5 text-xs uppercase tracking-wider">
+      <span class="hover:text-yellow-400 cursor-pointer">Privacy</span>
+      <span class="hover:text-yellow-400 cursor-pointer">Terms</span>
+      <span class="hover:text-yellow-400 cursor-pointer">Instagram</span>
+    </div>
+    <p class="text-center text-[0.65rem] text-gray-500">“Na art we dey breathe — no be just decoration”</p>
+  </div>
+</footer>
+
+</body>
+</html>

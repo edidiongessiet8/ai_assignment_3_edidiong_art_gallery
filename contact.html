@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edidiong Art Gallery</title>
+
+    <link rel="stylesheet" href="./css/output.css">
+
+    <!-- Google Font: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    * { font-family: 'Montserrat', sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(250,204,21,0.15); }
+    .hero-badge { background: #facc15; color: #0a0a0a; font-weight: 700; padding: 0.25rem 1.2rem; letter-spacing: 0.02em; }
+    .footer-max { max-height: 30vh; overflow-y: auto; }
+    .sticky-header { backdrop-filter: blur(4px); background: rgba(23,23,23,0.92); }
+    input:focus, select:focus, textarea:focus {
+      border-color: #facc15 !important;
+      outline: 2px solid #facc15 !important;
+      outline-offset: 0px;
+      box-shadow: 0 0 0 2px #facc15 !important;
+    }
+
+    /* page-specific background tint */
+    .page-section { scroll-margin-top: 80px; }
+  </style>
+
+</head>
+
+
+<body class="bg-neutral-900 text-white antialiased flex flex-col min-h-screen font-sans">
+
+<!-- ============================================================ -->
+<!-- STICKY HEADER (shared)                                        -->
+<!-- checkbox-hack mobile menu, zero JS, pure CSS                  -->
+<!-- ============================================================ -->
+<header class="sticky top-0 z-50 bg-neutral-900/90 border-b border-yellow-400 py-3 px-4 md:px-6 relative backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <!-- brand -->
+    <div class="text-xl md:text-2xl font-bold text-yellow-400 tracking-wider uppercase">Edidiong Art Gallery</div>
+
+    <!-- hidden checkbox (mobile menu trigger) -->
+    <input type="checkbox" id="mobile-menu-trigger" class="peer hidden" />
+
+    <!-- hamburger label (visible on mobile only) -->
+    <label for="mobile-menu-trigger" class="md:hidden text-white cursor-pointer block p-2 hover:text-yellow-400 transition">
+      <svg class="h-7 w-7 fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" />
+      </svg>
+    </label>
+
+    <!-- desktop navigation (hidden on mobile) -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium text-sm lg:text-base">
+      <a href="./index.html" class="hover:text-yellow-400 transition duration-300">Home</a>
+      <a href="./artsoftheweek.html" class="hover:text-yellow-400 transition duration-300">Arts of Week</a>
+      <a href="./sculptures.html" class="hover:text-yellow-400 transition duration-300">Sculptures</a>
+      <a href="./potraits.html" class="hover:text-yellow-400 transition duration-300">Portraits</a>
+      <a href="./contact.html" class="hover:text-yellow-400 transition duration-300 text-yellow-400 border-b-2 border-yellow-400 pb-1">Contact</a>
+    </nav>
+
+    <!-- mobile drawer (peer-checked) absolute dropdown -->
+    <nav class="absolute top-full left-0 right-0 bg-neutral-950 border-b border-yellow-400 flex-col p-5 space-y-3 hidden peer-checked:flex md:hidden text-white text-base">
+      <a href="./index.html" class="block py-2 hover:text-yellow-400 transition">Home</a>
+      <a href="./artsoftheweek.html" class="block py-2 hover:text-yellow-400 transition">Arts of the Week</a>
+      <a href="./sculptures.html" class="block py-2 hover:text-yellow-400 transition">Sculptures</a>
+      <a href="./potraits.html" class="block py-2 hover:text-yellow-400 transition">Portraits</a>
+      <a href="./contact.html" class="block py-2 text-yellow-400 font-semibold border-b border-yellow-400/30">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- PAGE 5: CONTACT                                               -->
+<!-- ============================================================ -->
+<main class="flex-grow">
+  <section class="pt-6">
+    <div class="max-w-7xl mx-auto px-4 pb-16">
+      <!-- HERO: "Make We Talk" communication portal -->
+      <div class="text-center mb-12 py-8 md:py-12 border-b border-yellow-400/20">
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-yellow-400 leading-tight">
+          Make We Talk
+        </h2>
+        <p class="text-gray-300 text-base md:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
+          Collector? Curator? Or you just wan yarn about art? 
+          <span class="text-yellow-400 font-semibold">We dey ready to hear you — sharp sharp!</span>
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mt-5">
+          <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">📞 Call us</span>
+          <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">📧 Email</span>
+          <span class="bg-yellow-400/10 text-yellow-300 px-4 py-1.5 rounded-full text-sm border border-yellow-400/20">📍 Visit Ikoyi</span>
+        </div>
+      </div>
+
+      <!-- MAIN: Acquisition & Inquiry Portal (2-column grid) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- LEFT COLUMN: Physical Base (contact details, map, social) -->
+        <div class="bg-neutral-800/50 rounded-3xl border-2 border-yellow-400/30 p-6 md:p-8 space-y-5 card-hover">
+          <h3 class="text-2xl font-bold text-white border-b border-yellow-400/20 pb-3">
+            <span class="text-yellow-400">📍</span> Our Base
+          </h3>
+          
+          <!-- contact details -->
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="text-yellow-400 text-xl mt-0.5">📍</span>
+              <div>
+                <p class="text-white font-semibold">Edidiong Art Gallery</p>
+                <p class="text-gray-300 text-sm">12A Awolowo Road, Ikoyi, Lagos</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-yellow-400 text-xl mt-0.5">🕘</span>
+              <div>
+                <p class="text-white font-semibold">Gallery Hours</p>
+                <p class="text-gray-300 text-sm">Mon–Sat: 10am – 7pm</p>
+                <p class="text-gray-300 text-sm">Sunday: 12pm – 5pm</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-yellow-400 text-xl mt-0.5">📞</span>
+              <div>
+                <p class="text-white font-semibold">Phone</p>
+                <p class="text-gray-300 text-sm">+234 905 605 1549</p>
+                <p class="text-gray-400 text-xs">(+234 800 334 34664)</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-yellow-400 text-xl mt-0.5">📧</span>
+              <div>
+                <p class="text-white font-semibold">Email</p>
+                <p class="text-gray-300 text-sm">hello@edidiong.art</p>
+                <p class="text-gray-400 text-xs">for inquiries & acquisitions</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map frame container -->
+          <div class="bg-neutral-700/40 h-40 rounded-xl flex items-center justify-center border-2 border-yellow-400/20 mt-2 relative overflow-hidden">
+            <div class="text-center">
+              <span class="text-4xl block mb-1">🗺️</span>
+              <p class="text-gray-400 text-sm">Map frame container</p>
+              <p class="text-gray-500 text-xs">(Google Maps placeholder)</p>
+            </div>
+            <!-- subtle decoration -->
+            <div class="absolute inset-0 border-2 border-yellow-400/5 rounded-xl pointer-events-none"></div>
+          </div>
+
+          <!-- Social channel directions -->
+          <div class="pt-2">
+            <p class="text-sm text-gray-400 mb-2">Follow us for daily vibes:</p>
+            <div class="flex flex-wrap gap-3">
+              <span class="bg-yellow-400/10 hover:bg-yellow-400/20 transition px-4 py-2 rounded-full text-yellow-300 text-sm border border-yellow-400/20 cursor-pointer">@edidiongart</span>
+              <span class="bg-yellow-400/10 hover:bg-yellow-400/20 transition px-4 py-2 rounded-full text-yellow-300 text-sm border border-yellow-400/20 cursor-pointer">#EdidiongGallery</span>
+              <span class="bg-yellow-400/10 hover:bg-yellow-400/20 transition px-4 py-2 rounded-full text-yellow-300 text-sm border border-yellow-400/20 cursor-pointer">Lagos Art</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Interactive Inquiry Form (pure HTML) -->
+        <div class="bg-neutral-800/50 rounded-3xl border-2 border-yellow-400/30 p-6 md:p-8 card-hover">
+          <h3 class="text-2xl font-bold text-white border-b border-yellow-400/20 pb-3 mb-5">
+            <span class="text-yellow-400">✍️</span> Send Inquiry
+            <span class="text-yellow-400 text-sm font-normal block mt-1">“No be by force, but we go reply sharp sharp”</span>
+          </h3>
+          
+          <form class="space-y-5">
+            <!-- Full Name -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1.5">Full Name <span class="text-yellow-400">*</span></label>
+              <input type="text" placeholder="e.g. Chidi Okonkwo" 
+                class="w-full bg-neutral-700/60 border-2 border-neutral-600 rounded-lg px-4 py-3.5 text-white placeholder-gray-400 focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition" />
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1.5">Email Address <span class="text-yellow-400">*</span></label>
+              <input type="email" placeholder="you@example.com" 
+                class="w-full bg-neutral-700/60 border-2 border-neutral-600 rounded-lg px-4 py-3.5 text-white placeholder-gray-400 focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition" />
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1.5">Phone Number</label>
+              <input type="tel" placeholder="080 1234 5678" 
+                class="w-full bg-neutral-700/60 border-2 border-neutral-600 rounded-lg px-4 py-3.5 text-white placeholder-gray-400 focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition" />
+            </div>
+
+            <!-- Selected Artwork Dropdown -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1.5">Select Artwork</label>
+              <select class="w-full bg-neutral-700/60 border-2 border-neutral-600 rounded-lg px-4 py-3.5 text-white focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition appearance-none">
+                <option value="" class="bg-neutral-800">— choose piece —</option>
+                <option class="bg-neutral-800">“Mama Lagos” (Oil on canvas)</option>
+                <option class="bg-neutral-800">“Eko Bridge” (Oil & acrylic)</option>
+                <option class="bg-neutral-800">“Iron Giant” (Welded iron)</option>
+                <option class="bg-neutral-800">“Mama Buka” (Oil on canvas)</option>
+                <option class="bg-neutral-800">“Fela’s Ghost” (Acrylic & mixed)</option>
+                <option class="bg-neutral-800">“Thunderbird” (Bronze)</option>
+                <option class="bg-neutral-800">Other (specify below)</option>
+              </select>
+            </div>
+
+            <!-- Custom text field: "Wetin dey your mind?" -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1.5">
+                Wetin dey your mind? <span class="text-yellow-400">(Tell us about your space/budget)</span>
+              </label>
+              <textarea rows="4" placeholder="I dey look for artwork wey fit my 3-bedroom flat ... or I just wan know more about the gallery..." 
+                class="w-full bg-neutral-700/60 border-2 border-neutral-600 rounded-lg px-4 py-3.5 text-white placeholder-gray-400 focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition resize-y"></textarea>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" 
+              class="w-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold py-4 rounded-full transition shadow-lg shadow-yellow-400/20 text-base md:text-lg">
+              Send message · we go reply ASAP 🚀
+            </button>
+            
+            <p class="text-center text-xs text-gray-500 mt-2">
+              We no dey spam — na real human wey go reply you within 24 hours
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- bottom note: acquisition CTA -->
+      <div class="max-w-3xl mx-auto mt-16 border-t border-yellow-400/20 pt-8 text-center">
+        <div class="bg-yellow-400/5 border border-yellow-400/20 rounded-2xl p-6">
+          <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <span class="text-yellow-400 font-bold">🖼️ Private collectors & curators:</span> 
+            We dey open for private viewings and acquisition consultations. 
+            <span class="text-yellow-300 font-medium">Make we yarn about your collection goals — whether na for your home or gallery space.</span>
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 mt-4">
+            <span class="bg-neutral-800 px-4 py-1.5 rounded-full text-xs text-gray-400 border border-yellow-400/10">🏛️ Curatorial advice</span>
+            <span class="bg-neutral-800 px-4 py-1.5 rounded-full text-xs text-gray-400 border border-yellow-400/10">📦 Art logistics</span>
+            <span class="bg-neutral-800 px-4 py-1.5 rounded-full text-xs text-gray-400 border border-yellow-400/10">🤝 Commission work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER (compact, max 30vh)                                    -->
+<!-- ============================================================ -->
+<footer class="footer-max border-t border-yellow-400/40 bg-neutral-950/90 text-gray-400 text-sm py-5 px-4 mt-auto">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+    <p class="text-yellow-400 font-semibold">© 2026 Edidiong Art Gallery · Lagos, Nigeria</p>
+    <div class="flex gap-5 text-xs uppercase tracking-wider">
+      <span class="hover:text-yellow-400 cursor-pointer">Privacy</span>
+      <span class="hover:text-yellow-400 cursor-pointer">Terms</span>
+      <span class="hover:text-yellow-400 cursor-pointer">Instagram</span>
+    </div>
+    <p class="text-center text-[0.65rem] text-gray-500">“Na art we dey breathe — no be just decoration”</p>
+  </div>
+</footer>
+
+</body>
+</html>
